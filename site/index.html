@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171710">
+  <meta name="description" content="ETB选图是《逃离后室》的非官方房主工具。可在游戏内设置 5–16 人故事房，按 = 键打开路线图，选择传送点。">
+  <title>ETB选图v1.0.0 · Escape the Backrooms</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="./"><img src="icon.png" width="42" height="42" alt="">CDPW</a>
+    <nav>
+      <a href="https://github.com/Cand1ePower/ETBMapSelect" class="git">GitHub <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15 15 3M4 3h11v11"/></svg></a>
+      <button id="lang" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>English</span></button>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap split">
+        <div class="intro">
+          <div class="game">Escape the Backrooms</div>
+          <h1 data-i="name">ETB选图</h1>
+          <p class="summary" data-i="summary">房主在游戏内设置 5–16 人故事房。按 = 打开路线图，选好层级就能出发。</p>
+          <a class="download" href="/download/etbmapselect-v1.0.0.exe" download="ETBMapSelect-v1.0.0.exe">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>
+            <span data-i="download">下载 Windows 版</span><small>v1.0.0</small>
+          </a>
+          <div class="compat"><span data-i="game">适配游戏</span> 1.6.0 (5424) <b>·</b> x64 <b>·</b> 302 KiB</div>
+        </div>
+        <figure>
+          <button type="button" class="preview" id="enlarge" aria-label="放大路线图">
+            <img width="1477" height="899" src="zh-walk.png" id="screen" alt="选择 LEVEL 8 · II，实际落点为 LEVEL 8" fetchpriority="high">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+          </button>
+          <figcaption>
+            <button type="button" data-view="map" aria-pressed="false" data-i="map">起点</button>
+            <button type="button" data-view="walk" aria-pressed="true" data-i="walk">步行路线</button>
+            <button type="button" data-view="small" aria-pressed="false" data-i="small">结局分支</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <ol class="wrap guide">
+      <li><h2 data-i="start">先开工具</h2><p data-i="step1">首次使用先退出游戏，双击工具。提示窗关闭后，图标会留在托盘。</p></li>
+      <li><h2 data-i="host">设置人数</h2><p data-i="step2">打开游戏，点「玩游戏」。选好人数，点「修改并建房」，沿用当前公开或私人设置。</p></li>
+      <li><h2><kbd>=</kbd> <span data-i="select">打开选图</span></h2><p data-i="step3">实线框可传送。选中虚线框，先传送到黄色落点，再沿高亮路线步行。</p></li>
+    </ol>
+    <details class="wrap">
+      <summary data-i="notes">兼容性、存档与文件校验</summary>
+      <p data-i="compatibility">适用于 Windows 64 位的 Steam 版。界面跟随 Windows 显示语言，中文系统显示简体中文，其他系统显示英文。仅当已安装的 Steam 构建号高于 27108562 时提示查看更新。</p>
+      <p data-i="save">工具在本机修改建房人数，并用已安装的游戏文件生成选关组件。传送可能改变存档进度。建议先用私人测试档，和队友确认后再跳转。</p>
+      <p class="hash">SHA-256 <code>93a63060fd4107008a63f7edb592b6e648a791fb207184a60b0476ca8e0fc131</code></p>
+      <a href="https://github.com/Cand1ePower/ETBMapSelect/releases/tag/v1.0.0" data-i="release">GitHub 发布页</a>
+    </details>
+  </main>
+  <footer class="wrap"><span data-i="disclaimer">玩家制作的非官方工具，与游戏开发商无关。</span><strong>CDPW</strong></footer>
+  <dialog id="zoom">
+    <button type="button" id="close" aria-label="关闭">×</button>
+    <img id="large" alt="">
+  </dialog>
+</body>
+</html>

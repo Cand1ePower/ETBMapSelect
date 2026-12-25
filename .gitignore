@@ -1,0 +1,5 @@
+/dist/
+/site/download/
+**/.vs/
+*.user
+*.suo

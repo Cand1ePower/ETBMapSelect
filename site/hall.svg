@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="760" viewBox="0 0 1680 760" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#936208"/><stop offset=".36" stop-color="#ffc538"/><stop offset="1" stop-color="#9a6413"/>
+    </linearGradient>
+    <linearGradient id="ground" x2="0" y2="1">
+      <stop stop-color="#96712b"/><stop offset="1" stop-color="#382808"/>
+    </linearGradient>
+    <linearGradient id="wall"><stop stop-color="#774703"/><stop offset=".65" stop-color="#ffd54b"/><stop offset="1" stop-color="#ca871e"/></linearGradient>
+    <pattern id="pattern" width="31" height="35" patternUnits="userSpaceOnUse">
+      <path fill="none" stroke="#623706" stroke-width="3" d="m2 10 13-10 13 10v9L15 9 2 19Zm0 18 13-10 13 10v7L15 27 2 35Z"/>
+    </pattern>
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".64" numOctaves="3" stitchTiles="stitch"/></filter>
+    <filter id="warm" x="-60%" y="-250%" width="220%" height="600%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+  </defs>
+  <path fill="#8a6b2e" d="M0 0h1680v760H0z"/>
+  <path stroke="#563c12" stroke-width="3" d="m-280 0 1360 373L80 0m370 0 630 373L834 0m297 0-51 373L1448 0m302 0-670 373L2155 0M0 56h1680M0 151h1680M0 212h1680M0 255h1680M0 289h1680" fill="none"/>
+  <g fill="#fff3af">
+    <path d="M636-10h260l48 57H707zm765 72h207l-108 78h-158zM922 162h131l5 43h-105zm41 62h88l6 22h-74z" filter="url(#warm)"/>
+    <path d="M636-10h260l48 57H707zm765 72h207l-108 78h-158zM922 162h131l5 43h-105zm41 62h88l6 22h-74z"/>
+  </g>
+  <path fill="url(#ground)" d="M0 439h1680v321H0z"/>
+  <path d="M630 760l498-320m-99 320 156-320m420 320-363-320M0 541h1680M0 677h1680" fill="none" stroke="#271b05" stroke-width="2" opacity=".4"/>
+  <path fill="url(#paper)" d="M0 0h210l746 287h333l391-187v660l-397-292H960L214 760H0z"/>
+  <path fill="#402708" d="M0 721 958 450h327l395 237v73l-397-292H960L214 760H0z"/>
+  <path fill="#251b0d" d="M1055 342h65v110h-65z"/>
+  <path fill="url(#wall)" d="M0 0h342l369 138v397L93 760H0z"/>
+  <path fill="#92620a" d="m711 138 80 33v348l-80 16z"/>
+  <path fill="url(#pattern)" d="M0 0h342l369 138v397L93 760H0z" opacity=".16"/>
+  <path fill="#41290d" d="m0 747 711-233 80-10v18l-80 15L93 760H0z"/>
+  <path fill="#382200" d="M0 0h145v760H0z"/>
+  <path fill="#d59517" d="m1495 125 185-102v674l-185-114z"/>
+  <path fill="url(#pattern)" d="m1495 125 185-102v674l-185-114z" opacity=".3"/>
+  <path fill="#47310e" d="m1434 161 61-36v458l-61-29z"/>
+  <path fill="#251d0c" d="m1495 562 185 92v43l-185-114z"/>
+  <rect width="1680" height="760" opacity=".18" filter="url(#noise)"/>
+</svg>

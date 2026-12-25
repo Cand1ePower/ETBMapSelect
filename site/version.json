@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "game": "1.6.0 (5424)",
+  "steamAppId": 1943950,
+  "steamBuildId": 27108562,
+  "url": "https://etbmapselect.candlepower.cool/download/etbmapselect-v1.0.0.exe",
+  "sha256": "93a63060fd4107008a63f7edb592b6e648a791fb207184a60b0476ca8e0fc131",
+  "size": 309248,
+  "source": "https://github.com/Cand1ePower/ETBMapSelect"
+}
