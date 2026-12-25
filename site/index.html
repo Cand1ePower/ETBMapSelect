@@ -7,13 +7,16 @@
   <meta name="description" content="在线查看《逃离后室》完整路线图。点选层级，查看传送点、步行路线和结局分支。房主可下载 ETB选图，在游戏里切换层级、开 5–16 人故事房。">
   <title>ETB选图v1.0.0 · Escape the Backrooms</title>
   <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="site.css?v=3">
+  <link rel="stylesheet" href="site.css?v=4">
   <link rel="stylesheet" href="map.css">
-  <script type="module" src="site.js?v=3"></script>
+  <script type="module" src="site.js?v=4"></script>
 </head>
 <body>
   <header class="wrap">
-    <a class="brand" href="./" aria-label="ETB选图"><img src="icon.png" width="42" height="42" alt=""></a>
+    <a class="brand" href="./">
+      <img src="icon.png" width="42" height="42" alt="">
+      <span class="brand-title"><span data-i="brand">逃离后室人数上限修改器、</span><span data-i="brandEnd">选图跳图工具</span></span>
+    </a>
     <nav>
       <a href="https://github.com/Cand1ePower/ETBMapSelect" class="git">GitHub <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15 15 3M4 3h11v11"/></svg></a>
       <button id="lang" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span>English</span></button>
@@ -25,20 +28,10 @@
         <div class="intro">
           <div class="game">Escape the Backrooms</div>
           <h1 data-i="name">ETB选图</h1>
-          <div class="players">
-            <div class="players-heading">
-              <label for="capacity" data-i="limit">人数上限预览</label>
-              <output for="capacity"><strong id="player-count">8</strong> <span data-i="unit">人</span></output>
-            </div>
-            <div class="adjuster">
-              <button id="fewer" type="button" aria-label="减少一人">−</button>
-              <div class="scale">
-                <input id="capacity" type="range" min="5" max="16" step="1" value="8">
-                <div class="marks" aria-hidden="true"></div>
-              </div>
-              <button id="more" type="button" aria-label="增加一人">+</button>
-            </div>
-          </div>
+          <p class="intro-copy">
+            <span data-i="host">房主可开 5–16 人的故事房。</span>
+            <span><span data-i="beforeKey">在游戏里按</span> <kbd>=</kbd> <span data-i="afterKey">选关，确认后跳转。</span></span>
+          </p>
           <a class="download" href="/download/etbmapselect-v1.0.0.exe" download="ETBMapSelect-v1.0.0.exe">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>
             <span data-i="download">下载 Windows 版</span><small>v1.0.0</small>
