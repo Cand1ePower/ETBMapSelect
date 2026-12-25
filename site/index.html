@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171710">
-  <meta name="description" content="在线查看《逃离后室》完整路线图。点选层级，查看传送点、步行路线和结局分支。房主可下载 ETB选图，在游戏里切换层级、开 5–16 人故事房。">
-  <title>ETB选图v1.0.0 · Escape the Backrooms</title>
+  <meta name="description" content="《逃离后室》在线路线图与房主工具。修改人数上限至5-16人，游戏内按=打开选图跳图界面，只需房主安装。">
+  <title>ETB选图v1.0.1 · Escape the Backrooms</title>
   <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="site.css?v=4">
-  <link rel="stylesheet" href="map.css">
-  <script type="module" src="site.js?v=4"></script>
+  <link rel="stylesheet" href="site.css?v=5">
+  <link rel="stylesheet" href="map.css?v=5">
+  <script type="module" src="site.js?v=5"></script>
 </head>
 <body>
   <header class="wrap">
@@ -28,38 +28,28 @@
         <div class="intro">
           <div class="game">Escape the Backrooms</div>
           <h1 data-i="name">ETB选图</h1>
-          <p class="intro-copy">
-            <span data-i="host">房主可开 5–16 人的故事房。</span>
-            <span><span data-i="beforeKey">在游戏里按</span> <kbd>=</kbd> <span data-i="afterKey">选关，确认后跳转。</span></span>
-          </p>
-          <a class="download" href="/download/etbmapselect-v1.0.0.exe" download="ETBMapSelect-v1.0.0.exe">
+          <p class="intro-copy"><span data-i="host">修改人数上限至5-16人，</span><span><span data-i="beforeKey">游戏内按</span><kbd>=</kbd><span data-i="afterKey">打开选图跳图界面，</span></span><span data-i="onlyHost">只需房主安装。</span></p>
+          <a class="download" href="/download/etbmapselect-v1.0.1.exe" download="ETBMapSelect-v1.0.1.exe">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>
-            <span data-i="download">下载 Windows 版</span><small>v1.0.0</small>
+            <span data-i="download">下载 Windows 版</span><small>v1.0.1</small>
           </a>
-          <div class="compat">x64 <b>·</b> 302 KiB</div>
+          <div class="compat">x64 <b>·</b> 302.5 KiB</div>
         </div>
         <div id="map-home">
           <section id="atlas" aria-label="层级路线图">
             <div class="map-frame">
               <div class="directory">
-                <div class="dir-head"><span data-i="points">传送点</span> <b>〉〉</b></div>
-                <div id="warp-list" class="scroll-pane" tabindex="0"></div>
-              </div>
-              <div class="route-area">
                 <div class="map-tools">
                   <select id="warp-select" aria-label="传送点"><option value="" data-i="points">传送点</option></select>
-                  <div class="legend" id="legend">
-                    <span data-i="direct">可传送</span><span data-i="walk">需步行</span>
-                  </div>
                   <div id="selection" hidden>
                     <button id="locate" type="button"></button>
                     <button id="reset" type="button" aria-label="取消选择">×</button>
                   </div>
-                  <button id="expand" type="button" aria-label="放大路线图">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
-                    <span data-i="expand">放大</span>
-                  </button>
+                  <div class="dir-head"><span data-i="points">传送点</span> <b>〉〉</b></div>
                 </div>
+                <div id="warp-list" class="scroll-pane" tabindex="0"></div>
+              </div>
+              <div class="route-area">
                 <div id="route-scroll" class="scroll-pane" tabindex="0" aria-label="完整路线图">
                   <div id="route-sheet">
                     <div id="scenes" aria-hidden="true"></div>
@@ -83,6 +73,5 @@
       </div>
     </section>
   </main>
-  <dialog id="zoom" aria-label="层级路线图"></dialog>
 </body>
 </html>

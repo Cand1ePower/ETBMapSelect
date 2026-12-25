@@ -25,7 +25,9 @@
   height:clamp(430px,min(65cqw,65vh),745px);
   min-width:0;
 }
-.directory,.route-area{display:grid;grid-template-rows:var(--head) minmax(0,1fr);min-height:0;min-width:0;background:var(--paper)}
+.directory,.route-area{display:grid;min-height:0;min-width:0;background:var(--paper)}
+.directory{grid-template-rows:var(--head) minmax(0,1fr)}
+.route-area{grid-template-rows:minmax(0,1fr)}
 .scroll-pane{
   position:relative;
   overflow-y:auto;
@@ -40,6 +42,8 @@
 .scroll-pane::-webkit-scrollbar-thumb{background:#756b50}
 .scroll-pane::-webkit-scrollbar-track{background:#d9cfac}
 .dir-head{
+  width:100%;
+  height:100%;
   position:relative;
   display:flex;
   align-items:center;
@@ -61,30 +65,15 @@
   background:url(level-art.webp) right top/100% 4900% no-repeat;
 }
 :lang(en) .dir-head b{display:none}
-.map-tools,.legend,.legend span,#expand,#selection{display:flex;align-items:center}
-.map-tools{
-  gap:14px;
-  padding:0 10px 0 13px;
-  background:#e4d9b6;
-  border-bottom:1px solid #b8a776;
-  font-size:clamp(13px,1.6cqw,16px);
-  font-weight:600;
-  white-space:nowrap;
-}
+.map-tools,#selection{display:flex;align-items:center;min-width:0}
+.map-tools{background:var(--yellow);font-size:clamp(12px,1.45cqw,15px);font-weight:600}
 #warp-select{display:none;color-scheme:light}
-.legend{gap:18px}
-.legend span{gap:6px}
-.legend span::before{content:"";display:inline-block;width:19px;height:11px;border:2px solid var(--line);background:#fffbec}
-.legend span+span::before{border-style:dashed}
-#selection{min-width:0;gap:5px;flex:1}
-#locate{min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:left;font-weight:750}
+#selection{flex:1;gap:3px;padding-left:8px}
+#selection:not([hidden])+.dir-head{display:none}
+#locate{min-width:0;flex:1;font-weight:750;text-align:left;line-height:1.1;text-wrap:balance}
 #locate:hover{text-decoration:underline}
 #reset{font-size:20px;line-height:1;width:30px;min-width:26px;height:32px}
-#expand{gap:6px;margin-left:auto;height:100%;justify-content:center;flex-shrink:0}
-#expand:hover,#reset:hover{color:var(--focus)}
-#expand svg{height:18px;width:18px}
-#expand[aria-expanded=true] svg{display:none}
-#expand[aria-expanded=true]::before{content:"×";font-size:24px;font-weight:500;line-height:1}
+#reset:hover{color:var(--focus)}
 #warp-list{padding:5px 5px 2px}
 .level{
   display:flex;
@@ -164,7 +153,7 @@
 .level.tiny .flag{padding:2px 4px}
 @media(pointer:coarse){
   #warp-list .level{min-height:41px}
-  #expand,#reset{min-width:32px}
+  #reset{min-width:32px}
 }
 #chapters{
   display:grid;
@@ -185,26 +174,18 @@
   #chapters button:hover{color:var(--ink);background:#ffe3a0}
   .level:hover:not([aria-pressed=true]):not(.landing){background:#ffe292;border-color:#845718}
 }
-#zoom{width:min(1450px,97vw);max-width:97vw;max-height:97dvh;padding:0;border:0;background:transparent;overflow:visible}
-#zoom::backdrop{background:rgba(11,9,3,.88)}
-#zoom .map-frame{height:calc(95dvh - 60px)}
-#zoom .scroll-pane{overscroll-behavior:contain}
-body:has(#zoom[open]){overflow:hidden}
 @media(max-width:910px){#map-home{margin-top:32px}}
 @container(max-width:689px){
-  .directory{display:none}
-  .map-frame{grid-template-columns:minmax(0,1fr);height:clamp(400px,59svh,545px)}
+  .dir-head,#warp-list{display:none}
+  .map-frame{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--head) minmax(0,1fr);row-gap:0;height:clamp(400px,59svh,545px)}
   #warp-select{display:block;color:var(--ink);background:var(--yellow);font:inherit;max-width:105px;width:92px;height:30px;border:1px solid #af8e3b;border-radius:0;padding:0 2px}
-  .map-tools{padding:0 8px 0 5px;gap:11px}
+  .map-tools{padding-inline:5px}
+  .map-tools:has(#selection[hidden]) #warp-select{width:100%;max-width:none;border:0}
 }
 @container(max-width:550px){
   .map-frame{border-width:4px}
   .map-tools{font-size:12px;gap:8px}
-  .legend{gap:10px}
-  .legend span{gap:4px}
-  .legend span::before{width:14px;height:10px}
-  #chapters button .prefix,#expand span{display:none}
-  #expand{width:30px}
+  #chapters button .prefix{display:none}
   #chapters{padding:0 4px 4px}
   #chapters button{min-height:40px;font-size:12px}
   .level{font-size:13px;padding-inline:6px}
@@ -213,7 +194,6 @@ body:has(#zoom[open]){overflow:hidden}
   .map-frame{height:clamp(370px,62svh,540px)}
 }
 @container(max-width:370px){
-  .legend{gap:7px}
   .map-tools{gap:6px}
   #warp-select{width:76px}
   :lang(en) #warp-select{width:92px;font-size:11px}
@@ -223,7 +203,5 @@ body:has(#zoom[open]){overflow:hidden}
 }
 @container(max-width:305px){
   .map-tools{font-size:11px;padding-inline:3px}
-  .legend span::before{width:10px;height:9px}
-  #expand{width:24px}
   .level{font-size:11px}
 }

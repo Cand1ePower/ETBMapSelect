@@ -1,14 +1,15 @@
-import { createMap } from './map.js';
+import { createMap } from './map.js?v=5';
 
 const english = {
   name: 'ETB Map Select',
   brand: 'Escape the Backrooms',
   brandEnd: ' · Player Limit & Level Selector',
-  host: 'Host a Story lobby for 5–16 players.',
-  beforeKey: 'Press',
-  afterKey: 'in game to pick a level, then confirm to warp.',
+  host: 'Set the player limit to 5–16.',
+  beforeKey: 'Press ',
+  afterKey: ' in game to pick a level and warp.',
+  onlyHost: 'Only the host needs the tool.',
   download: 'Download for Windows',
-  points: 'Warp points', direct: 'Warp', walk: 'Walk', expand: 'Expand'
+  points: 'Warp points'
 };
 const elements = [...document.querySelectorAll('[data-i]')];
 const chinese = Object.fromEntries(elements.map(el => [el.dataset.i, el.textContent]));
@@ -21,7 +22,7 @@ function render() {
   const zh = lang === 'zh';
   const text = zh ? chinese : english;
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
-  document.title = text.name + (zh ? '' : ' ') + 'v1.0.0 · Escape the Backrooms';
+  document.title = text.name + (zh ? '' : ' ') + document.querySelector('.download small').textContent + ' · Escape the Backrooms';
   for (const el of elements) el.textContent = text[el.dataset.i];
   toggle.querySelector('span').textContent = zh ? 'English' : '中文';
   map.language(lang);

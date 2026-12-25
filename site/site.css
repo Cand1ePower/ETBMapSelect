@@ -12,7 +12,7 @@ button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
 button{border:0;padding:0;background:none}
 button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:4px}
 svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
-.wrap{width:min(89%,1380px);margin-inline:auto}
+.wrap{width:min(91%,1440px);margin-inline:auto}
 header,nav,nav>*,.brand,.download{display:flex;align-items:center}
 header{justify-content:space-between;min-height:var(--nav);gap:16px;padding-block:8px}
 .brand{gap:13px;font-size:clamp(16px,1.2vw,20px);font-weight:700;line-height:1.35;text-wrap:balance}
@@ -30,8 +30,8 @@ nav>*:hover{color:var(--gold)}
 .hero::after{inset:auto 0 0;height:7px;background:repeating-linear-gradient(-54deg,#e9b637 0 14px,#242011 14px 28px)}
 .split{
   display:grid;
-  grid-template-columns:.7fr 1.3fr;
-  column-gap:4%;
+  grid-template-columns:.66fr 1.34fr;
+  column-gap:3.5%;
   align-items:center;
   min-height:calc(100svh - var(--nav));
   padding-block:30px 37px;
@@ -42,6 +42,7 @@ h1{font:900 clamp(69px,7vw,118px)/1.1 Bahnschrift,"Arial Black","Microsoft YaHei
 :lang(en) h1{font-size:clamp(60px,min(6.2vw,11svh),100px);line-height:.95;max-width:7em;margin:.22em 0 0}
 .intro-copy{margin:clamp(25px,4svh,44px) 0 clamp(30px,4.5svh,50px);font-size:clamp(16px,1.2vw,20px);line-height:1.85;color:#f9f2dd}
 .intro-copy>span{display:block;text-wrap:pretty}
+.intro-copy:lang(zh) kbd{margin-inline:.28em}
 .intro-copy kbd{display:inline-block;border:1px solid #d4ad4a;border-bottom-width:2px;border-radius:3px;color:var(--gold);font:600 .95em/1.1 "Segoe UI",sans-serif;padding:0 .34em .08em;vertical-align:.04em}
 .download{width:min(100%,clamp(304px,24.5vw,390px))}
 .download{
@@ -61,11 +62,11 @@ h1{font:900 clamp(69px,7vw,118px)/1.1 Bahnschrift,"Arial Black","Microsoft YaHei
 .compat{font-size:14px;margin-top:20px;color:#dfd8bd}
 .compat b{padding:0 .24em;color:var(--gold)}
 @media(min-width:911px){
-  #map-home .map-frame{height:clamp(370px,min(82cqw,100svh - var(--nav) - 158px),820px)}
+  #map-home .map-frame{height:clamp(370px,min(76cqw,100svh - var(--nav) - 158px),820px)}
 }
 @media(max-width:1160px){
   .wrap{width:92%}
-  .split{column-gap:3.5%;grid-template-columns:.77fr 1.23fr}
+  .split{grid-template-columns:.74fr 1.26fr}
   .download{gap:10px;padding:16px 10px}
 }
 @media(max-height:680px) and (min-width:911px){

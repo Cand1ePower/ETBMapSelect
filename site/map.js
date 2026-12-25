@@ -4,9 +4,9 @@ import { levels, nodes, trace, layout, connector, focusTop } from './route-model
 const get = id => document.getElementById(id);
 const svg = 'http://www.w3.org/2000/svg';
 const words = {
-  zh: { map: '层级路线图', expand: '放大', close: '收起', start: '落点', revisit: '回访', jump: '定位到',
+  zh: { map: '层级路线图', start: '落点', revisit: '回访', jump: '定位到',
     reset: '取消选择', direct: '可传送', walk: '需步行', chapters: '章节', directory: '传送点' },
-  en: { map: 'Level map', expand: 'Expand', close: 'Close', start: 'Start', revisit: 'Revisit', jump: 'Locate',
+  en: { map: 'Level map', start: 'Start', revisit: 'Revisit', jump: 'Locate',
     reset: 'Clear selection', direct: 'Warp', walk: 'Walk', chapters: 'Chapters', directory: 'Warp points' }
 };
 
@@ -42,13 +42,13 @@ function card(container, level, key, directory) {
 }
 
 export function createMap() {
-  const atlas = get('atlas'), home = get('map-home'), modal = get('zoom');
+  const atlas = get('atlas');
   const pane = get('route-scroll'), list = get('warp-list'), picker = get('warp-select');
-  const sheet = get('route-sheet'), roads = get('roads'), expand = get('expand');
+  const sheet = get('route-sheet'), roads = get('roads');
   const cards = new Map(), warps = new Map();
   let lang = 'zh', t = words.zh, selected = null, grid, activeChapter = -1, oldHeight = 0;
   function revealMap() {
-    if (!modal.open && atlas.offsetHeight < window.innerHeight)
+    if (atlas.offsetHeight < window.innerHeight)
       atlas.scrollIntoView({block:'nearest'});
   }
   const chapters = graph.chapters.map((chapter, i) => {
@@ -110,10 +110,10 @@ export function createMap() {
 
   // Keep one native scrolling surface. CSS, cards, illustrations and paths share
   // its coordinate system; the scroll handler only marks the active chapter.
-  function resize(anchor) {
+  function resize() {
     const width = pane.clientWidth;
     if (width < 1) return;
-    const top = anchor ?? position();
+    const top = position();
     const old = grid;
     const prior = old?.boxes.get(selected);
     const follow = prior && prior.cy >= pane.scrollTop && prior.cy <= pane.scrollTop + oldHeight;
@@ -149,11 +149,11 @@ export function createMap() {
         else place(label, (a.x + a.w + b.x) / 2 - 4, b.cy);
       }
     }
-    if (old && (old.width !== width || anchor !== undefined)) {
+    if (old && old.width !== width) {
       const section = grid.chapters[top.index];
       pane.scrollTop = section.top + section.height * top.fraction;
     }
-    if (follow && anchor === undefined) showNode(selected, false);
+    if (follow) showNode(selected, false);
     oldHeight = pane.clientHeight;
     if (selected) syncDirectory(nodes.get(nodes.get(selected).landing).id);
     markChapter();
@@ -198,7 +198,6 @@ export function createMap() {
     }
     const destination = nodes.get(landing)?.id;
     syncDirectory(destination);
-    get('legend').hidden = !!landing;
     get('selection').hidden = !landing;
     if (landing) {
       const title = levels.get(destination).title;
@@ -229,46 +228,12 @@ export function createMap() {
     pane.focus({preventScroll:true});
   });
 
-  function updateExpand() {
-    expand.querySelector('span').textContent = modal.open ? t.close : t.expand;
-    expand.setAttribute('aria-label', modal.open ? t.close : t.expand);
-    expand.setAttribute('aria-expanded', String(modal.open));
-  }
-
-  function moveMap(open) {
-    const anchor = position(), listTop = list.scrollTop;
-    const selectedBox = grid.boxes.get(selected);
-    const inView = selectedBox && selectedBox.cy > pane.scrollTop && selectedBox.cy < pane.scrollTop + pane.clientHeight;
-    if (open) {
-      home.style.height = home.offsetHeight + 'px';
-      modal.append(atlas);
-      modal.showModal();
-    } else {
-      // A closed dialog reports zero scroll offsets. Measure the route and
-      // the directory above before hiding it, including on Escape.
-      modal.close();
-      home.append(atlas);
-      home.style.height = '';
-    }
-    updateExpand();
-    resize(anchor);
-    list.scrollTop = listTop;
-    syncDirectory(nodes.get(nodes.get(selected)?.landing)?.id);
-    if (inView) showNode(selected, false);
-    expand.focus({preventScroll:true});
-  }
-  expand.addEventListener('click', () => moveMap(!modal.open));
-  modal.addEventListener('cancel', e => {
-    e.preventDefault();
-    moveMap(false);
-  });
-  modal.addEventListener('click', e => { if (e.target === modal) moveMap(false); });
   new ResizeObserver(() => resize()).observe(pane);
 
   function language(locale) {
     lang = locale;
     t = words[lang];
-    for (const el of [atlas, modal, pane]) el.setAttribute('aria-label', t.map);
+    for (const el of [atlas, pane]) el.setAttribute('aria-label', t.map);
     for (const el of [list, picker]) el.setAttribute('aria-label', t.directory);
     get('chapters').setAttribute('aria-label', t.chapters);
     get('reset').setAttribute('aria-label', t.reset);
@@ -283,7 +248,6 @@ export function createMap() {
       button.setAttribute('aria-label', [back?.textContent, level.title, hint,
         level.direct ? t.direct : t.walk + ' · ' + t.start + ' ' + warp.title].filter(Boolean).join(' · '));
     }
-    updateExpand();
     paint();
   }
 

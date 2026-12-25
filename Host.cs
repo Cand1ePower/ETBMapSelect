@@ -12,11 +12,11 @@ using System.Drawing;
 
 using System.Threading.Tasks;
 
-[assembly:System.Reflection.AssemblyProduct("ETB选图v1.0.0")]
-[assembly:System.Reflection.AssemblyTitle("ETB选图v1.0.0")]
-[assembly:System.Reflection.AssemblyVersion("1.0.0.0")]
-[assembly:System.Reflection.AssemblyFileVersion("1.0.0.0")]
-[assembly:System.Reflection.AssemblyInformationalVersion("1.0.0")]
+[assembly:System.Reflection.AssemblyProduct("ETB选图v1.0.1")]
+[assembly:System.Reflection.AssemblyTitle("ETB选图v1.0.1")]
+[assembly:System.Reflection.AssemblyVersion("1.0.1.0")]
+[assembly:System.Reflection.AssemblyFileVersion("1.0.1.0")]
+[assembly:System.Reflection.AssemblyInformationalVersion("1.0.1")]
 
 class Eight {
     public const int MaxPlayers = 16;
@@ -351,9 +351,17 @@ sealed class TipButton : Button {
     }
 }
 sealed class StartupTip : Form {
+    const int DurationSeconds = 10;
     readonly Stopwatch elapsed = new Stopwatch();
-    readonly System.Windows.Forms.Timer countdown = new System.Windows.Forms.Timer { Interval = 160 };
+    readonly System.Windows.Forms.Timer countdown = new System.Windows.Forms.Timer { Interval = 100 };
     readonly TipButton ok = new TipButton();
+    int remaining = DurationSeconds;
+    internal static int SecondsLeft(long elapsedMs) {
+        return (int)Math.Max(0, DurationSeconds - elapsedMs / 1000);
+    }
+    internal static string CountdownText(int seconds) {
+        return Ui.T(seconds + " 秒后自动关闭弹窗", "This window closes in " + seconds + (seconds == 1 ? " second." : " seconds."));
+    }
     internal string Hint = Ui.T("请打开游戏并点击「玩游戏」", "Launch the game and click Play.");
     internal StartupTip(Icon icon) {
         Text = Ui.Name;
@@ -365,8 +373,8 @@ sealed class StartupTip : Form {
         DoubleBuffered = true;
         BackColor = Color.FromArgb(28, 30, 35);
         ClientSize = new Size(416, 224);
-        ok.SetBounds(120, 142, 177, 43);
-        ok.Text = Ui.T("知道了  (5 秒)", "OK  (5s)");
+        ok.SetBounds(120, 132, 177, 43);
+        ok.Text = Ui.T("知道了", "OK");
         ok.Click += delegate {
             Close();
         };
@@ -375,16 +383,15 @@ sealed class StartupTip : Form {
         Controls.Add(ok);
         using (var g = CreateGraphics()) Scale(new SizeF(g.DpiX / 96f, g.DpiY / 96f));
         countdown.Tick += delegate {
-            int left = 5 - (int)(elapsed.ElapsedMilliseconds / 1000);
+            int left = SecondsLeft(elapsed.ElapsedMilliseconds);
             if (left <= 0) {
                 countdown.Stop();
                 Close();
                 return;
             }
-            string msg = Ui.T("知道了  (", "OK  (") + left + Ui.T(" 秒)", "s)");
-            if (ok.Text != msg)
-                ok.Text = msg;
-            Invalidate(new Rectangle(0, ClientSize.Height - 12, ClientSize.Width, 12));
+            int top = ClientSize.Height * (remaining == left ? 214 : 178) / 224;
+            remaining = left;
+            Invalidate(new Rectangle(0, top, ClientSize.Width, ClientSize.Height - top));
         };
         Shown += delegate {
             elapsed.Restart();
@@ -406,8 +413,9 @@ sealed class StartupTip : Form {
                         Color.FromArgb(181, 187, 190), true, "Segoe UI");
         PaneArt.Caption(g, new RectangleF(0, 44, 416, 49), Ui.T("已开启", "Ready"), 30, Color.White, true);
         PaneArt.Caption(g, new RectangleF(0, 94, 416, 31), Hint, 18, Color.FromArgb(233, 234, 237));
+        PaneArt.Caption(g, new RectangleF(0, 181, 416, 25), CountdownText(remaining), 14, Color.FromArgb(204, 209, 216));
         using (var line = new SolidBrush(Color.FromArgb(180, 207, 218, 229)))
-            g.FillRectangle(line, 7, 216, (float)(402 * Math.Max(0, 1 - elapsed.ElapsedMilliseconds / 5000.0)), 2);
+            g.FillRectangle(line, 7, 216, (float)(402 * Math.Max(0, 1 - elapsed.ElapsedMilliseconds / (DurationSeconds * 1000.0))), 2);
     }
     protected override void Dispose(bool disposing) {
         if (disposing)

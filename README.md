@@ -1,12 +1,12 @@
-# ETB选图v1.0.0 · ETB Map Select
+# ETB选图v1.0.1 · ETB Map Select
 
-[官网](https://etbmapselect.candlepower.cool/) · [Windows x64 下载](https://github.com/Cand1ePower/ETBMapSelect/releases/download/v1.0.0/ETBMapSelect-v1.0.0.exe) · [English](#english)
+[官网](https://etbmapselect.candlepower.cool/) · [Windows x64 下载](https://github.com/Cand1ePower/ETBMapSelect/releases/download/v1.0.1/ETBMapSelect-v1.0.1.exe) · [English](#english)
 
 [在线查路线](https://etbmapselect.candlepower.cool/?lang=zh#level=8b)无需下载。点一个层级，网页会标出落点和步行路线。把地址栏里的链接发给队友，他们打开就能看到同一条路线。
 
 《逃离后室》非官方房主工具，适配 Steam 版 **1.6.0 (5424)**。单文件运行，无需安装 Cheat Engine。中文 Windows 显示简体中文，其他显示语言使用英文。
 
-1. 首次使用时先退出游戏，再双击工具。启动提示会在 5 秒后关闭，工具留在系统托盘。
+1. 首次使用时先退出游戏，再双击工具。启动弹窗会在 10 秒后自动关闭，也可以点「知道了」立即关闭。工具会留在系统托盘。
 2. 打开游戏，点击「玩游戏」。选择 5–16 人，点击「修改并建房」。默认 8 人，故事房沿用游戏里的公开或私人设置。
 3. 房主在大厅或关卡中按 `=` 打开路线图。实线框可传送。选中虚线框会高亮黄色落点和后续步行路线。核对按钮上的层级名后再确认。`=` 或 `Esc` 关闭地图。
 
@@ -22,13 +22,13 @@
 
 ## English
 
-[Website](https://etbmapselect.candlepower.cool/?lang=en) · [Windows x64 download](https://github.com/Cand1ePower/ETBMapSelect/releases/download/v1.0.0/ETBMapSelect-v1.0.0.exe)
+[Website](https://etbmapselect.candlepower.cool/?lang=en) · [Windows x64 download](https://github.com/Cand1ePower/ETBMapSelect/releases/download/v1.0.1/ETBMapSelect-v1.0.1.exe)
 
 [Browse the map](https://etbmapselect.candlepower.cool/?lang=en#level=8b) without installing anything. Pick a level to see where to warp and what to walk. Share the URL to send your group the same route.
 
 An unofficial host utility for Escape the Backrooms on Steam **1.6.0 (5424)**. One executable, with Simplified Chinese for Chinese Windows display languages and English for other locales.
 
-1. Close the game before the first run. Open the utility and wait for its five-second prompt to close. It stays in the system tray.
+1. Close the game before the first run. The startup window closes after 10 seconds. Click **OK** to dismiss it sooner. The utility stays in the system tray.
 2. Launch the game and click **Play**. Choose a limit of 5–16 players (default 8), then click **Host Story**. The game keeps your public or private setting.
 3. As host, press `=` in a lobby or level. Solid borders mark warp points. Choose a dashed level to highlight its yellow starting point and the route to walk. Check the destination before you confirm. Press `=` or `Esc` to close.
 
@@ -48,9 +48,22 @@ Windows x64 · .NET Framework 4.8 · PowerShell
 .\build.ps1 -Test
 ```
 
-输出文件为 `dist\ETBMapSelect-v1.0.0.exe`。离线测试检查语言、菜单、版本边界与路线落点，不访问游戏或存档。
+输出文件为 `dist\ETBMapSelect-v1.0.1.exe`。离线测试检查语言、菜单、版本边界与路线落点，不访问游戏或存档。
 
-The executable is written to `dist\ETBMapSelect-v1.0.0.exe`. Tests cover languages, menu actions, version boundaries and route targets without touching a game session or save. The static website is in `site/`. Its download directory is populated separately during deployment.
+The executable is written to `dist\ETBMapSelect-v1.0.1.exe`. Tests cover languages, menu actions, version boundaries and route targets without touching a game session or save. The static website is in `site/`. Its download directory is populated separately during deployment.
+
+### 发行文件 · Release files
+
+v1.0.1 未签名，Windows SmartScreen 可能提示「无法识别的应用」。可用 `Get-FileHash .\ETBMapSelect-v1.0.1.exe -Algorithm SHA256` 对照[发行页](https://github.com/Cand1ePower/ETBMapSelect/releases/tag/v1.0.1)的 `SHA256SUMS.txt`。哈希一致仅说明文件与发布版本相同。
+
+v1.0.1 is unsigned. Windows SmartScreen may flag it as unrecognized. Compare the SHA-256 hash with `SHA256SUMS.txt` on the [release page](https://github.com/Cand1ePower/ETBMapSelect/releases/tag/v1.0.1). A match verifies file consistency only.
+
+发布者可用 Windows SDK SignTool 签名。指定当前用户证书存储中的受信任代码签名证书指纹和 RFC 3161 时间戳服务地址。签名、时间戳或验证失败会中止构建。
+Publishers with a trusted code signing certificate in the current user's personal store can use SignTool and an RFC 3161 timestamp service. The build checks the signature and timestamp before generating checksums.
+
+```powershell
+.\build.ps1 -Test -SigningThumbprint $publisherThumbprint -TimestampUrl $timestampUrl
+```
 
 ### 网页路线图 · Web map
 

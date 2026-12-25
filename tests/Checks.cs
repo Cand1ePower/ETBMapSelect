@@ -27,7 +27,7 @@ static class Checks {
     static void Run(string language) {
         bool zh = language.StartsWith("zh", StringComparison.OrdinalIgnoreCase);
         Assert(Ui.Chinese == zh, "Windows UI language");
-        Assert(Ui.Name == (zh ? "ETB选图v1.0.0" : "ETB Map Select v1.0.0"), Ui.Name);
+        Assert(Ui.Name == (zh ? "ETB选图v1.0.1" : "ETB Map Select v1.0.1"), Ui.Name);
         Assert(new Uri(Ui.Url).Host == "etbmapselect.candlepower.cool", "website");
         string common =
             "\"APPID\" \"1943950\"\r\n  \"InstallDir\" \"EscapeTheBackrooms\"\r\n \"TargetBuildID\" \"99999999\"\n";
@@ -69,10 +69,17 @@ static class Checks {
         Assert(GameRoomBar.Banners((x, y) => 0xeeeeee), "two title strips");
         using (var tip = new StartupTip(SystemIcons.Application)) {
             Assert(tip.Hint.Contains(zh ? "玩游戏" : "Play"), "launch tip");
+            for (int i = 0; i < 10; i++) {
+                Assert(StartupTip.SecondsLeft(i * 1000) == 10 - i, "countdown tick");
+                Assert(StartupTip.SecondsLeft(i * 1000 + 999) == 10 - i, "full final second");
+            }
+            Assert(StartupTip.SecondsLeft(10000) == 0 && StartupTip.SecondsLeft(10500) == 0, "auto close");
+            Assert(StartupTip.CountdownText(10) == (zh ? "10 秒后自动关闭弹窗" : "This window closes in 10 seconds."), "countdown");
+            Assert(StartupTip.CountdownText(1) == (zh ? "1 秒后自动关闭弹窗" : "This window closes in 1 second."), "last second");
             using (var b = new Bitmap(tip.Width, tip.Height)) {
                 tip.DrawToBitmap(b, tip.ClientRectangle);
                 var button = tip.Controls[0];
-                Assert(button.Text.Contains("5"), "countdown");
+                Assert(button.Text == (zh ? "知道了" : "OK"), "dismiss button");
                 button.DrawToBitmap(b, button.Bounds);
                 b.Save("dist/" + language + "-start.png");
             }
