@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171710">
-  <meta name="description" content="ETB选图是《逃离后室》的非官方房主工具。可在游戏内设置 5–16 人故事房，按 = 键打开路线图，选择传送点。">
+  <meta name="description" content="在线查看《逃离后室》完整路线图。点选层级，查看传送点、步行路线和结局分支。房主可下载 ETB选图，在游戏里切换层级、开 5–16 人故事房。">
   <title>ETB选图v1.0.0 · Escape the Backrooms</title>
   <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="site.css?v=2">
+  <link rel="stylesheet" href="map.css">
+  <script type="module" src="site.js?v=2"></script>
 </head>
 <body>
   <header class="wrap">
@@ -24,43 +25,71 @@
         <div class="intro">
           <div class="game">Escape the Backrooms</div>
           <h1 data-i="name">ETB选图</h1>
-          <p class="summary" data-i="summary">房主在游戏内设置 5–16 人故事房。按 = 打开路线图，选好层级就能出发。</p>
+          <p class="summary" data-i="summary">点图上的层级，查看落点和路线。<br>跳关或开 5–16 人故事房，只需房主下载。</p>
           <a class="download" href="/download/etbmapselect-v1.0.0.exe" download="ETBMapSelect-v1.0.0.exe">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>
             <span data-i="download">下载 Windows 版</span><small>v1.0.0</small>
           </a>
-          <div class="compat"><span data-i="game">适配游戏</span> 1.6.0 (5424) <b>·</b> x64 <b>·</b> 302 KiB</div>
+          <div class="compat"><span data-i="game">适配</span> 1.6.0 (5424) <b>·</b> x64 <b>·</b> 302 KiB</div>
         </div>
-        <figure>
-          <button type="button" class="preview" id="enlarge" aria-label="放大路线图">
-            <img width="1477" height="899" src="zh-walk.png" id="screen" alt="选择 LEVEL 8 · II，实际落点为 LEVEL 8" fetchpriority="high">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
-          </button>
-          <figcaption>
-            <button type="button" data-view="map" aria-pressed="false" data-i="map">起点</button>
-            <button type="button" data-view="walk" aria-pressed="true" data-i="walk">步行路线</button>
-            <button type="button" data-view="small" aria-pressed="false" data-i="small">结局分支</button>
-          </figcaption>
-        </figure>
+        <div id="map-home">
+          <section id="atlas" aria-label="层级路线图">
+            <div class="map-frame">
+              <div class="directory">
+                <div class="dir-head"><span data-i="points">传送点</span> <b>〉〉</b></div>
+                <div id="warp-list" class="scroll-pane" tabindex="0"></div>
+              </div>
+              <div class="route-area">
+                <div class="map-tools">
+                  <select id="warp-select" aria-label="传送点"><option value="" data-i="points">传送点</option></select>
+                  <div class="legend" id="legend">
+                    <span data-i="direct">可传送</span><span data-i="walk">需步行</span>
+                  </div>
+                  <div id="selection" hidden>
+                    <button id="locate" type="button"></button>
+                    <button id="reset" type="button" aria-label="取消选择">×</button>
+                  </div>
+                  <button id="expand" type="button" aria-label="放大路线图">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+                    <span data-i="expand">放大</span>
+                  </button>
+                </div>
+                <div id="route-scroll" class="scroll-pane" tabindex="0" aria-label="完整路线图">
+                  <div id="route-sheet">
+                    <div id="scenes" aria-hidden="true"></div>
+                    <svg id="roads" aria-hidden="true">
+                      <defs>
+                        <marker id="arrow" orient="auto" markerWidth="8" markerHeight="10" refX="7" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0 8 5 0 10Z"/></marker>
+                        <marker id="highlight" orient="auto" markerWidth="8" markerHeight="10" refX="7" refY="5" markerUnits="userSpaceOnUse"><path d="M0 0 8 5 0 10Z"/></marker>
+                      </defs>
+                    </svg>
+                    <div id="hints" aria-hidden="true"></div>
+                    <div id="nodes"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="chapters" role="group" aria-label="章节"></div>
+            <div id="announcement" class="sr-only" role="status"></div>
+          </section>
+          <noscript><a href="zh-walk.png">请启用 JavaScript 查看完整路线图。查看静态预览</a></noscript>
+        </div>
       </div>
     </section>
     <ol class="wrap guide">
-      <li><h2 data-i="start">先开工具</h2><p data-i="step1">首次使用先退出游戏，双击工具。提示窗关闭后，图标会留在托盘。</p></li>
-      <li><h2 data-i="host">设置人数</h2><p data-i="step2">打开游戏，点「玩游戏」。选好人数，点「修改并建房」，沿用当前公开或私人设置。</p></li>
-      <li><h2><kbd>=</kbd> <span data-i="select">打开选图</span></h2><p data-i="step3">实线框可传送。选中虚线框，先传送到黄色落点，再沿高亮路线步行。</p></li>
+      <li><h2 data-i="start">启动工具</h2><p data-i="step1">首次使用前先退出游戏。双击工具，5 秒后它会缩到系统托盘。</p></li>
+      <li><h2 data-i="host">开故事房</h2><p data-i="step2">进游戏点「玩游戏」，选好人数，点「修改并建房」。公开或私人设置不变。</p></li>
+      <li><h2><kbd>=</kbd> <span data-i="select">选关</span></h2><p data-i="step3">在大厅或关卡里按 =，选好层级再确认。实线框可直接传送，虚线框要从黄色落点走过去。</p></li>
     </ol>
     <details class="wrap">
-      <summary data-i="notes">兼容性、存档与文件校验</summary>
-      <p data-i="compatibility">适用于 Windows 64 位的 Steam 版。界面跟随 Windows 显示语言，中文系统显示简体中文，其他系统显示英文。仅当已安装的 Steam 构建号高于 27108562 时提示查看更新。</p>
-      <p data-i="save">工具在本机修改建房人数，并用已安装的游戏文件生成选关组件。传送可能改变存档进度。建议先用私人测试档，和队友确认后再跳转。</p>
+      <summary data-i="notes">版本、存档和校验码</summary>
+      <p data-i="compatibility">需要 64 位 Windows 和 Steam 版《逃离后室》。中文系统显示简体中文，其他系统显示英文。游戏构建号高于 27108562 时才会提示更新。</p>
+      <p data-i="save">工具从本机游戏文件生成选关组件。跳关可能改变存档进度，第一次建议用私人房的新存档试试。</p>
       <p class="hash">SHA-256 <code>93a63060fd4107008a63f7edb592b6e648a791fb207184a60b0476ca8e0fc131</code></p>
       <a href="https://github.com/Cand1ePower/ETBMapSelect/releases/tag/v1.0.0" data-i="release">GitHub 发布页</a>
     </details>
   </main>
-  <footer class="wrap"><span data-i="disclaimer">玩家制作的非官方工具，与游戏开发商无关。</span><strong>CDPW</strong></footer>
-  <dialog id="zoom">
-    <button type="button" id="close" aria-label="关闭">×</button>
-    <img id="large" alt="">
-  </dialog>
+  <footer class="wrap"><span data-i="disclaimer">玩家自制，非官方工具。</span><strong>CDPW</strong></footer>
+  <dialog id="zoom" aria-label="层级路线图"></dialog>
 </body>
 </html>

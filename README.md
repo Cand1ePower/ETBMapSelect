@@ -2,6 +2,8 @@
 
 [官网](https://etbmapselect.candlepower.cool/) · [Windows x64 下载](https://github.com/Cand1ePower/ETBMapSelect/releases/download/v1.0.0/ETBMapSelect-v1.0.0.exe) · [English](#english)
 
+[在线查路线](https://etbmapselect.candlepower.cool/?lang=zh#level=8b)无需下载。点一个层级，网页会标出落点和步行路线。把地址栏里的链接发给队友，他们打开就能看到同一条路线。
+
 《逃离后室》非官方房主工具，适配 Steam 版 **1.6.0 (5424)**。单文件运行，无需安装 Cheat Engine。中文 Windows 显示简体中文，其他显示语言使用英文。
 
 1. 首次使用时先退出游戏，再双击工具。启动提示会在 5 秒后关闭，工具留在系统托盘。
@@ -21,6 +23,8 @@
 ## English
 
 [Website](https://etbmapselect.candlepower.cool/?lang=en) · [Windows x64 download](https://github.com/Cand1ePower/ETBMapSelect/releases/download/v1.0.0/ETBMapSelect-v1.0.0.exe)
+
+[Browse the map](https://etbmapselect.candlepower.cool/?lang=en#level=8b) without installing anything. Pick a level to see where to warp and what to walk. Share the URL to send your group the same route.
 
 An unofficial host utility for Escape the Backrooms on Steam **1.6.0 (5424)**. One executable, with Simplified Chinese for Chinese Windows display languages and English for other locales.
 
@@ -47,3 +51,9 @@ Windows x64 · .NET Framework 4.8 · PowerShell
 输出文件为 `dist\ETBMapSelect-v1.0.0.exe`。离线测试检查语言、菜单、版本边界与路线落点，不访问游戏或存档。
 
 The executable is written to `dist\ETBMapSelect-v1.0.0.exe`. Tests cover languages, menu actions, version boundaries and route targets without touching a game session or save. The static website is in `site/`. Its download directory is populated separately during deployment.
+
+### 网页路线图 · Web map
+
+修改工具中的路线或插画后，运行 `./export-map.ps1` 同步网页素材。导出用到 Windows、.NET Framework 和 FFmpeg，不需要启动游戏。网站只供查路线，无法操作游戏或存档。
+
+After changing the selector's routes or illustrations, run `./export-map.ps1` on Windows with .NET Framework and FFmpeg on PATH. The exporter reads the selector's layout, links and destinations offline. The web map never interacts with a game or save. Run `node tests/map.mjs` with Node.js 22.7 or later to check paths and responsive layouts.
