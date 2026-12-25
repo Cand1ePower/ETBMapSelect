@@ -1,6 +1,6 @@
 # ETB选图v1.0.1 · ETB Map Select
 
-[MIT License](LICENSE) · [Code signing policy](SIGNING.md) · [Windows build](https://github.com/Cand1ePower/ETBMapSelect/actions/workflows/windows-release.yml)
+[MIT License](LICENSE) · [Windows build](https://github.com/Cand1ePower/ETBMapSelect/actions/workflows/windows-release.yml)
 
 [官网](https://etbmapselect.candlepower.cool/) · [Windows x64 下载](https://github.com/Cand1ePower/ETBMapSelect/releases/download/v1.0.1/ETBMapSelect-v1.0.1.exe) · [English](#english)
 
@@ -56,16 +56,9 @@ The executable is written to `dist\ETBMapSelect-v1.0.1.exe`. Tests cover languag
 
 ### 发行文件 · Release files
 
-v1.0.1 未签名，Windows SmartScreen 可能提示「无法识别的应用」。可用 `Get-FileHash .\ETBMapSelect-v1.0.1.exe -Algorithm SHA256` 对照[发行页](https://github.com/Cand1ePower/ETBMapSelect/releases/tag/v1.0.1)的 `SHA256SUMS.txt`。哈希一致仅说明文件与发布版本相同。
+可用 `Get-FileHash .\ETBMapSelect-v1.0.1.exe -Algorithm SHA256` 对照[发行页](https://github.com/Cand1ePower/ETBMapSelect/releases/tag/v1.0.1)的 `SHA256SUMS.txt`。哈希一致仅说明文件与发布版本相同。
 
-v1.0.1 is unsigned. Windows SmartScreen may flag it as unrecognized. Compare the SHA-256 hash with `SHA256SUMS.txt` on the [release page](https://github.com/Cand1ePower/ETBMapSelect/releases/tag/v1.0.1). A match verifies file consistency only.
-
-发布者可用 Windows SDK SignTool 签名。指定当前用户证书存储中的受信任代码签名证书指纹和 RFC 3161 时间戳服务地址。签名、时间戳或验证失败会中止构建。
-Publishers with a trusted code signing certificate in the current user's personal store can use SignTool and an RFC 3161 timestamp service. The build checks the signature and timestamp before generating checksums.
-
-```powershell
-.\build.ps1 -Test -SigningThumbprint $publisherThumbprint -TimestampUrl $timestampUrl
-```
+Compare the SHA-256 hash with `SHA256SUMS.txt` on the [release page](https://github.com/Cand1ePower/ETBMapSelect/releases/tag/v1.0.1). A match verifies file consistency only.
 
 ### 网页路线图 · Web map
 

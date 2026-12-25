@@ -9,7 +9,6 @@ const english = {
   afterKey: ' in game to pick a level and warp.',
   onlyHost: 'Only the host needs the tool.',
   download: 'Download for Windows',
-  policy: 'Code signing policy',
   points: 'Warp points'
 };
 const elements = [...document.querySelectorAll('[data-i]')];
