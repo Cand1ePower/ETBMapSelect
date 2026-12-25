@@ -1,5 +1,7 @@
 # ETB选图v1.0.1 · ETB Map Select
 
+[MIT License](LICENSE) · [Code signing policy](SIGNING.md) · [Windows build](https://github.com/Cand1ePower/ETBMapSelect/actions/workflows/windows-release.yml)
+
 [官网](https://etbmapselect.candlepower.cool/) · [Windows x64 下载](https://github.com/Cand1ePower/ETBMapSelect/releases/download/v1.0.1/ETBMapSelect-v1.0.1.exe) · [English](#english)
 
 [在线查路线](https://etbmapselect.candlepower.cool/?lang=zh#level=8b)无需下载。点一个层级，网页会标出落点和步行路线。把地址栏里的链接发给队友，他们打开就能看到同一条路线。
